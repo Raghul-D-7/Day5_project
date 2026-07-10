@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Simple Web App</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to our simple CSS file -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <!-- Simple Login Container -->
+  <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+    
+    <!-- Title -->
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Sign In</h2>
+    
+    <!-- Error Message Alert (Hidden by default) -->
+    <div id="errorAlert" class="hidden mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+      Invalid email or password.
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <!-- Email Input -->
+      <div class="mb-4">
+        <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="raghul@example.com" 
+          class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required
+        >
+      </div>
+
+      <!-- Password Input -->
+      <div class="mb-6">
+        <label for="password" class="block text-gray-700 font-medium mb-2">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="••••••••" 
+          class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required
+        >
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded transition duration-200"
+      >
+        Login
+      </button>
+    </form>
+
+    <!-- Demo Credentials Helper -->
+    <div class="mt-6 pt-4 border-t border-gray-200 text-center text-xs text-gray-500">
+      <p>Demo Account: <span class="font-semibold text-gray-700">raghul@example.com</span></p>
+      <p>Password: <span class="font-semibold text-gray-700">123456</span></p>
+    </div>
+
+  </div>
+
+  <script>
+    // Get form and alert elements
+    const loginForm = document.getElementById('loginForm');
+    const errorAlert = document.getElementById('errorAlert');
+
+    // Handle form submit
+    loginForm.addEventListener('submit', function(event) {
+      event.preventDefault(); // Stop page reload
+
+      // Get values from inputs
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      // Check credentials (raghul@example.com / 123456)
+      if (email === 'raghul@example.com' && password === '123456') {
+        // Clear any previous error
+        errorAlert.classList.add('hidden');
+
+        // Set default profile details in localStorage (to share across pages)
+        localStorage.setItem('profileName', 'Raghul');
+        localStorage.setItem('profileRole', 'Frontend Developer');
+        localStorage.setItem('profileLocation', 'Karachi, Pakistan');
+
+        // Redirect to dashboard page
+        window.location.href = 'dashboard.html';
+      } else {
+        // Show error message
+        errorAlert.classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>

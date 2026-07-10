@@ -1,0 +1,8 @@
+/* Import Inter Font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Apply font to the entire body */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f4f6; /* A soft, light gray background */
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Simple Web App</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to our simple CSS file -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Simple Navigation Bar -->
+  <nav class="bg-blue-600 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="dashboard.html" class="text-xl font-bold tracking-wide">SimpleApp</a>
+      
+      <!-- Nav Links & Greeting -->
+      <div class="flex items-center space-x-6">
+        <a href="dashboard.html" class="hover:underline font-medium">Dashboard</a>
+        <a href="profile.html" class="hover:underline font-medium">Profile</a>
+        <span class="text-blue-100 hidden sm:inline">|</span>
+        <span class="font-semibold" id="navGreeting">Hello, User!</span>
+        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1.5 px-4 rounded text-sm transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-6">
+    
+    <!-- Welcome Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Profile Settings</h1>
+      <p class="text-gray-600 mt-1">Manage your account information below.</p>
+    </div>
+
+    <!-- Success Message Block (Hidden by default) -->
+    <div id="successMessage" class="hidden mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded font-medium">
+      Profile updated successfully!
+    </div>
+
+    <!-- Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Left Column: Current Profile Display Card -->
+      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-center h-fit">
+        <!-- Mock Avatar -->
+        <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-4 border border-blue-200">
+          U
+        </div>
+        <h2 class="text-xl font-bold text-gray-800" id="cardName">Raghul</h2>
+        <p class="text-gray-500 text-sm mb-4" id="cardRole">Frontend Developer</p>
+        
+        <div class="border-t border-gray-200 pt-4 text-left text-sm space-y-2 text-gray-600">
+          <div><strong>Email:</strong> raghul@example.com</div>
+          <div><strong>Location:</strong> <span id="cardLocation">Karachi, Pakistan</span></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Edit Profile Form -->
+      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 md:col-span-2">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Edit Personal Information</h3>
+        
+        <form id="profileForm">
+          <!-- Full Name -->
+          <div class="mb-4">
+            <label for="inputName" class="block text-gray-700 font-medium mb-2">Full Name</label>
+            <input 
+              type="text" 
+              id="inputName" 
+              class="w-full p-2.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
+              required
+            >
+          </div>
+
+          <!-- Job Role -->
+          <div class="mb-4">
+            <label for="inputRole" class="block text-gray-700 font-medium mb-2">Job Role</label>
+            <input 
+              type="text" 
+              id="inputRole" 
+              class="w-full p-2.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
+              required
+            >
+          </div>
+
+          <!-- Location -->
+          <div class="mb-6">
+            <label for="inputLocation" class="block text-gray-700 font-medium mb-2">Location</label>
+            <input 
+              type="text" 
+              id="inputLocation" 
+              class="w-full p-2.5 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" 
+              required
+            >
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded transition"
+          >
+            Save Changes
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="bg-white border-t border-gray-200 py-4 mt-12 text-center text-xs text-gray-500">
+    <p>&copy; 2026 SimpleApp. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Check if user is logged in
+    const username = localStorage.getItem('profileName');
+    if (!username) {
+      // If not logged in, redirect to login page
+      window.location.href = 'index.html';
+    }
+
+    // Get DOM elements for form inputs and profile display
+    const inputName = document.getElementById('inputName');
+    const inputRole = document.getElementById('inputRole');
+    const inputLocation = document.getElementById('inputLocation');
+
+    const cardName = document.getElementById('cardName');
+    const cardRole = document.getElementById('cardRole');
+    const cardLocation = document.getElementById('cardLocation');
+    const navGreeting = document.getElementById('navGreeting');
+
+    const successMessage = document.getElementById('successMessage');
+    const profileForm = document.getElementById('profileForm');
+
+    // Load data from localStorage to populate the page
+    function loadProfile() {
+      const currentName = localStorage.getItem('profileName') || 'Raghul';
+      const currentRole = localStorage.getItem('profileRole') || 'Frontend Developer';
+      const currentLocation = localStorage.getItem('profileLocation') || 'Karachi, Pakistan';
+
+      // Pre-fill inputs
+      inputName.value = currentName;
+      inputRole.value = currentRole;
+      inputLocation.value = currentLocation;
+
+      // Update card displays
+      cardName.innerText = currentName;
+      cardRole.innerText = currentRole;
+      cardLocation.innerText = currentLocation;
+
+      // Update nav greeting
+      navGreeting.innerText = `Hello, ${currentName}!`;
+    }
+
+    // Run loadProfile on page load
+    loadProfile();
+
+    // Handle Form Submit (Saving changes)
+    profileForm.addEventListener('submit', function(event) {
+      event.preventDefault(); // Stop page reload
+
+      // Retrieve new values from inputs
+      const newName = inputName.value;
+      const newRole = inputRole.value;
+      const newLocation = inputLocation.value;
+
+      // Save new values to localStorage
+      localStorage.setItem('profileName', newName);
+      localStorage.setItem('profileRole', newRole);
+      localStorage.setItem('profileLocation', newLocation);
+
+      // Re-load profile to update navbar and card elements
+      loadProfile();
+
+      // Show success message, and hide it after 3 seconds
+      successMessage.classList.remove('hidden');
+      setTimeout(function() {
+        successMessage.classList.add('hidden');
+      }, 3000);
+    });
+
+    // Handle Logout button click
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', function() {
+      // Clear session data from localStorage
+      localStorage.removeItem('profileName');
+      localStorage.removeItem('profileRole');
+      localStorage.removeItem('profileLocation');
+      
+      // Redirect back to login screen
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>

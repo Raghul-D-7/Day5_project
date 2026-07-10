@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Simple Web App</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Link to our simple CSS file -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Simple Navigation Bar -->
+  <nav class="bg-blue-600 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="dashboard.html" class="text-xl font-bold tracking-wide">SimpleApp</a>
+      
+      <!-- Nav Links & Greeting -->
+      <div class="flex items-center space-x-6">
+        <a href="dashboard.html" class="hover:underline font-medium">Dashboard</a>
+        <a href="profile.html" class="hover:underline font-medium">Profile</a>
+        <span class="text-blue-100 hidden sm:inline">|</span>
+        <span class="font-semibold" id="navGreeting">Hello, User!</span>
+        <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1.5 px-4 rounded text-sm transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-6">
+    
+    <!-- Welcome Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-800" id="welcomeMessage">Welcome to your Dashboard</h1>
+      <p class="text-gray-600 mt-1">Here is a quick overview of your application stats.</p>
+    </div>
+
+    <!-- Stat Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      
+      <!-- Card 1: Users -->
+      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Total Users</div>
+        <div class="text-3xl font-extrabold text-gray-800">1,240</div>
+        <div class="text-green-600 text-sm mt-2 font-medium">↑ 12% increase this month</div>
+      </div>
+
+      <!-- Card 2: Sales -->
+      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Monthly Sales</div>
+        <div class="text-3xl font-extrabold text-gray-800">$8,540</div>
+        <div class="text-green-600 text-sm mt-2 font-medium">↑ 8.4% growth rate</div>
+      </div>
+
+      <!-- Card 3: Active Projects -->
+      <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+        <div class="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Active Projects</div>
+        <div class="text-3xl font-extrabold text-gray-800">12</div>
+        <!-- Simple Progress Bar -->
+        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+          <div class="bg-blue-600 h-2.5 rounded-full" style="width: 75%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent Activities Table Section -->
+    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Recent Activities</h3>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 font-semibold text-sm">
+              <th class="pb-3">User</th>
+              <th class="pb-3">Action</th>
+              <th class="pb-3">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-gray-700 text-sm" id="activityTableBody">
+            <!-- Static seed data rows for simplicity -->
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 font-medium">Raghul</td>
+              <td class="py-3">Created a new project</td>
+              <td class="py-3 text-gray-500">July 8, 2026</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 font-medium">Jane Smith</td>
+              <td class="py-3">Updated profile details</td>
+              <td class="py-3 text-gray-500">July 9, 2026</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 font-medium">Alex Lee</td>
+              <td class="py-3">Logged in successfully</td>
+              <td class="py-3 text-gray-500">July 10, 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="bg-white border-t border-gray-200 py-4 mt-12 text-center text-xs text-gray-500">
+    <p>&copy; 2026 SimpleApp. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Check if user is logged in
+    const username = localStorage.getItem('profileName');
+    
+    if (!username) {
+      // If not logged in, redirect to login page
+      window.location.href = 'index.html';
+    } else {
+      // Display the logged-in user name
+      document.getElementById('navGreeting').innerText = `Hello, ${username}!`;
+      document.getElementById('welcomeMessage').innerText = `Welcome Back, ${username}!`;
+    }
+
+    // Handle Logout button click
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', function() {
+      // Clear session data from localStorage
+      localStorage.removeItem('profileName');
+      localStorage.removeItem('profileRole');
+      localStorage.removeItem('profileLocation');
+      
+      // Redirect back to login screen
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>
